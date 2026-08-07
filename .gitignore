@@ -17,3 +17,6 @@ data/logos/*.jpg
 data/logos/*.jpeg
 data/logos/*.webp
 data/logos/*.gif
+
+# Browser/log restanten
+*.log
