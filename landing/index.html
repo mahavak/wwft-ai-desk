@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wwft AI Desk — CDD-risicoscore & auditdossier in minuten</title>
+  <meta name="description" content="Beslishulp voor poortwachters: scoor nieuwe relaties, leg rode vlaggen vast en exporteer een auditbaar CDD-dossier. Menselijke sign-off blijft verplicht." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: #0f1520;
+      --surface2: #161e2e;
+      --border: #243044;
+      --accent: #3b82f6;
+      --accent2: #60a5fa;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text: #f1f5f9;
+      --text2: #94a3b8;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-weight: 800; letter-spacing: -0.03em; font-size: 1.1rem; }
+    .logo span { color: var(--accent2); }
+    .badge {
+      font-size: 0.72rem; font-weight: 600; color: var(--accent2);
+      border: 1px solid #1e3a5f; background: #0b1729; padding: 6px 10px; border-radius: 999px;
+    }
+    .hero { padding: 64px 0 40px; }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15;
+      letter-spacing: -0.04em; max-width: 16ch; margin-bottom: 16px;
+    }
+    .hero p.lead { color: var(--text2); max-width: 52ch; font-size: 1.08rem; margin-bottom: 28px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .btn {
+      appearance: none; border: 0; cursor: pointer; border-radius: 10px;
+      padding: 12px 18px; font-weight: 600; font-size: 0.95rem;
+      background: var(--accent); color: white; text-decoration: none; display: inline-block;
+    }
+    .btn:hover { background: var(--accent2); color: #0b1220; }
+    .btn.ghost {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+    }
+    .disclaimer {
+      font-size: 0.82rem; color: var(--text2); border-left: 3px solid var(--amber);
+      padding: 10px 14px; background: #1a1408; border-radius: 0 8px 8px 0; max-width: 62ch;
+    }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; padding: 20px 0 50px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; letter-spacing: -0.02em; }
+    label { display: block; font-size: 0.78rem; color: var(--text2); margin: 10px 0 4px; font-weight: 500; }
+    input, select, textarea {
+      width: 100%; background: var(--surface2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 8px; padding: 10px 12px; font: inherit;
+    }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 12px; }
+    .checks label { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 0.85rem; color: var(--text); }
+    .checks input { width: auto; }
+    .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      font-size: 0.75rem; border: 1px solid var(--border); background: var(--surface2);
+      color: var(--text2); border-radius: 999px; padding: 6px 10px; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--text); }
+    .result { min-height: 280px; }
+    .band {
+      display: inline-block; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.04em;
+      padding: 4px 10px; border-radius: 999px; text-transform: uppercase;
+    }
+    .band.low { background: #052e1a; color: var(--green); }
+    .band.medium { background: #2a1d05; color: var(--amber); }
+    .band.high { background: #2f0b0b; color: var(--red); }
+    .score-line { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin: 8px 0; }
+    .flag {
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 8px;
+      background: var(--surface2); font-size: 0.88rem;
+    }
+    .flag strong { display: block; margin-bottom: 2px; }
+    pre {
+      white-space: pre-wrap; word-break: break-word; font-size: 0.78rem;
+      background: #05080f; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; max-height: 320px; overflow: auto; margin-top: 12px; color: #cbd5e1;
+    }
+    .muted { color: var(--text2); font-size: 0.88rem; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--text2); font-size: 0.85rem; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-bottom: 40px; }
+    @media (max-width: 860px) { .features { grid-template-columns: 1fr; } .checks { grid-template-columns: 1fr; } }
+    .feature { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .feature h3 { font-size: 0.95rem; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Wwft <span>AI Desk</span></div>
+      <div class="badge">MVP · beslishulp · NL-first</div>
+    </header>
+
+    <section class="hero">
+      <h1>CDD-dossier met score en audittrail — in minuten, niet in uren.</h1>
+      <p class="lead">
+        Voor accountants, fintechs en crypto-PSPs die Wwft-plichtig zijn.
+        Scoor een nieuwe relatie, leg rode vlaggen vast, exporteer een dossier.
+        Jij beslist. Het systeem documenteert.
+      </p>
+      <div class="row">
+        <a class="btn" href="#demo">Probeer de demo</a>
+        <a class="btn ghost" href="mailto:hello@example.com?subject=Wwft%20AI%20Desk%20pilot">Vraag pilot aan</a>
+      </div>
+      <p class="disclaimer">
+        Geen juridisch advies en geen automatische FIU-melding.
+        Scores zijn heuristisch (MVP). Menselijke review en kantoorbeleid blijven leidend.
+      </p>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <h3>Deterministische score</h3>
+        <p class="muted">Regelgebaseerde band Low/Medium/High — testbaar en uitlegbaar voor auditors.</p>
+      </div>
+      <div class="feature">
+        <h3>Rode vlaggen + EDD-hints</h3>
+        <p class="muted">Sector, UBO-diepte, cash/crypto, PEP, sanctie-zelfcheck, volume en kanaal.</p>
+      </div>
+      <div class="feature">
+        <h3>Auditdossier</h3>
+        <p class="muted">Markdown + JSON met fingerprint, rationale en sign-off-blok voor de poortwachter.</p>
+      </div>
+    </section>
+
+    <section class="grid" id="demo">
+      <div class="card">
+        <h2>Intake</h2>
+        <p class="muted">Vul een relatie in of kies een voorbeeld.</p>
+        <div class="examples" id="examples"></div>
+
+        <label for="office_name">Jouw kantoor (op PDF-dossier)</label>
+        <input id="office_name" value="Demo Accountants B.V." placeholder="Kantoornaam" />
+
+        <label for="display_name">Naam relatie</label>
+        <input id="display_name" value="Horizon Trade Partners B.V." />
+
+        <label for="party_type">Type</label>
+        <select id="party_type">
+          <option value="legal_entity">Rechtspersoon</option>
+          <option value="natural_person">Natuurlijk persoon</option>
+        </select>
+
+        <label for="country">Land (ISO-2)</label>
+        <input id="country" value="NL" maxlength="2" />
+
+        <label for="sector">Sector</label>
+        <select id="sector">
+          <option value="import_export">Import / export</option>
+          <option value="retail_food">Retail / food</option>
+          <option value="crypto">Crypto / virtual assets</option>
+          <option value="real_estate_broker">Makelaardij</option>
+          <option value="cash_intensive">Cash-intensief</option>
+          <option value="construction">Bouw</option>
+          <option value="consulting_offshore">Offshore consulting</option>
+          <option value="other">Overig</option>
+        </select>
+
+        <label for="ubo_layers">UBO-lagen</label>
+        <input id="ubo_layers" type="number" min="0" max="10" value="2" />
+
+        <label for="volume">Verwacht maandvolume (€)</label>
+        <input id="volume" type="number" min="0" value="80000" />
+
+        <div class="checks">
+          <label><input type="checkbox" id="non_face_to_face" checked /> Non-face-to-face</label>
+          <label><input type="checkbox" id="crypto_related" /> Crypto-gerelateerd</label>
+          <label><input type="checkbox" id="cash_intensive" /> Cash-intensief</label>
+          <label><input type="checkbox" id="is_pep" /> PEP</label>
+          <label><input type="checkbox" id="has_complex_ownership" /> Complexe structuur</label>
+          <label><input type="checkbox" id="source_of_funds_unclear" /> SoF onduidelijk</label>
+          <label><input type="checkbox" id="sanctions_hit_self_declared" /> Sanctie-hit (zelf)</label>
+          <label><input type="checkbox" id="adverse_media_self_declared" /> Adverse media</label>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="btnScore" type="button">Score berekenen</button>
+          <button class="btn ghost" id="btnDossier" type="button">Dossier genereren</button>
+        </div>
+      </div>
+
+      <div class="card result">
+        <h2>Resultaat</h2>
+        <div id="resultBox" class="muted">Nog geen score. Klik op “Score berekenen”.</div>
+      </div>
+    </section>
+
+    <section class="card" id="pricing" style="margin-bottom:40px">
+      <h2>Prijzen</h2>
+      <p class="muted">Mollie-checkout (lokaal: dummy-simulate). API-key wordt één keer getoond.</p>
+      <div class="row" style="margin-top:12px">
+        <div style="flex:1;min-width:180px;border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--surface2)">
+          <strong>Pilot</strong><div class="score-line" style="font-size:1.4rem">€149</div>
+          <p class="muted">25 dossiers · 2–3 weken</p>
+          <button class="btn" type="button" data-tier="pilot" style="margin-top:8px;width:100%">Kies pilot</button>
+        </div>
+        <div style="flex:1;min-width:180px;border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--surface2)">
+          <strong>Starter</strong><div class="score-line" style="font-size:1.4rem">€299<span class="muted" style="font-size:.9rem">/m</span></div>
+          <p class="muted">100 dossiers · 2 seats</p>
+          <button class="btn" type="button" data-tier="starter" style="margin-top:8px;width:100%">Kies starter</button>
+        </div>
+        <div style="flex:1;min-width:180px;border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--surface2)">
+          <strong>Pro</strong><div class="score-line" style="font-size:1.4rem">€599<span class="muted" style="font-size:.9rem">/m</span></div>
+          <p class="muted">500 dossiers · 5 seats</p>
+          <button class="btn" type="button" data-tier="pro" style="margin-top:8px;width:100%">Kies pro</button>
+        </div>
+      </div>
+      <label for="pay_email" style="margin-top:14px">E-mail voor API-key + factuur</label>
+      <input id="pay_email" type="email" placeholder="jij@kantoor.nl" />
+      <pre id="pay_result" style="display:none"></pre>
+    </section>
+
+    <section class="card" id="privacy" style="margin-bottom:40px">
+      <h2>Privacy & data</h2>
+      <p class="muted">
+        In de pilot verwerken we minimale persoonsgegevens. Intake-data wordt
+        lokaal opgeslagen in <code>output/</code> en <code>data/auth.db</code> en
+        wordt niet gedeeld met derden. Verwijder dossiers na afronding conform
+        jullie bewaartermijn. Bij een betaalde tier hosten we in de EU en sluiten
+        we een verwerkersovereenkomst. Geen automatische FIU-melding — jullie
+        blijven verantwoordelijk voor de meldplicht.
+      </p>
+    </section>
+
+    <footer>
+      <p><strong>Wwft AI Desk</strong> · product in de compliance-stack · engine v0.1.0</p>
+      <p>Outreach-teksten: <code>docs/OUTREACH.md</code> · PDF met kantoorlogo · Mollie auth in <code>.env.example</code></p>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    function intakeFromForm() {
+      return {
+        office_name: $("office_name").value,
+        display_name: $("display_name").value,
+        party_type: $("party_type").value,
+        country_of_incorporation: $("country").value.toUpperCase(),
+        sector: $("sector").value,
+        ubo_layers: Number($("ubo_layers").value || 0),
+        expected_monthly_volume_eur: Number($("volume").value || 0),
+        non_face_to_face: $("non_face_to_face").checked,
+        crypto_related: $("crypto_related").checked,
+        cash_intensive: $("cash_intensive").checked,
+        is_pep: $("is_pep").checked,
+        has_complex_ownership: $("has_complex_ownership").checked,
+        source_of_funds_unclear: $("source_of_funds_unclear").checked,
+        sanctions_hit_self_declared: $("sanctions_hit_self_declared").checked,
+        adverse_media_self_declared: $("adverse_media_self_declared").checked,
+      };
+    }
+
+    function applyExample(ex) {
+      const i = ex.intake;
+      $("display_name").value = i.display_name || "";
+      $("party_type").value = i.party_type || "legal_entity";
+      $("country").value = i.country_of_incorporation || i.country || "NL";
+      if (i.sector) {
+        const sel = $("sector");
+        if ([...sel.options].some(o => o.value === i.sector)) sel.value = i.sector;
+        else sel.value = "other";
+      }
+      $("ubo_layers").value = i.ubo_layers ?? 1;
+      $("volume").value = i.expected_monthly_volume_eur ?? 0;
+      $("non_face_to_face").checked = !!i.non_face_to_face;
+      $("crypto_related").checked = !!i.crypto_related;
+      $("cash_intensive").checked = !!i.cash_intensive;
+      $("is_pep").checked = !!i.is_pep;
+      $("has_complex_ownership").checked = !!i.has_complex_ownership;
+      $("source_of_funds_unclear").checked = !!i.source_of_funds_unclear;
+      $("sanctions_hit_self_declared").checked = !!i.sanctions_hit_self_declared;
+      $("adverse_media_self_declared").checked = !!i.adverse_media_self_declared;
+    }
+
+    function renderScore(s, extra) {
+      const flags = (s.flags || []).map(f => `
+        <div class="flag">
+          <strong>${f.title} · +${f.points} · ${f.severity}</strong>
+          <span class="muted">${f.explanation}</span>
+        </div>`).join("") || `<p class="muted">Geen verhoogde flags.</p>`;
+
+      $("resultBox").innerHTML = `
+        <span class="band ${s.band}">${s.band}</span>
+        <div class="score-line">${s.score}<span class="muted" style="font-size:1rem">/100</span></div>
+        <p>${s.rationale_summary}</p>
+        <p class="muted" style="margin-top:8px">EDD: <strong>${s.edd_required ? "ja" : "nee"}</strong> · ID: <code>${s.assessment_id.slice(0,8)}</code></p>
+        <h3 style="margin-top:16px;font-size:0.95rem">Flags</h3>
+        ${flags}
+        ${extra || ""}
+      `;
+    }
+
+    async function post(path, body) {
+      const res = await fetch(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || res.statusText);
+      return data;
+    }
+
+    $("btnScore").onclick = async () => {
+      $("resultBox").textContent = "Bezig…";
+      try {
+        const s = await post("/api/score", intakeFromForm());
+        renderScore(s);
+      } catch (e) {
+        $("resultBox").textContent = "Fout: " + e.message;
+      }
+    };
+
+    $("btnDossier").onclick = async () => {
+      $("resultBox").textContent = "Dossier genereren…";
+      try {
+        const d = await post("/api/dossier", intakeFromForm());
+        const pdfLink = d.download && d.download.pdf
+          ? `<p style="margin-top:12px"><a class="btn" href="${d.download.pdf}" target="_blank">Download PDF</a></p>`
+          : "";
+        renderScore(d.score, `${pdfLink}<h3 style="margin-top:16px;font-size:0.95rem">Dossier (preview)</h3><pre>${d.markdown}</pre>`);
+      } catch (e) {
+        $("resultBox").textContent = "Fout: " + e.message;
+      }
+    };
+
+    document.querySelectorAll("[data-tier]").forEach(btn => {
+      btn.onclick = async () => {
+        const email = $("pay_email").value.trim();
+        const box = $("pay_result");
+        box.style.display = "block";
+        if (!email || !email.includes("@")) {
+          box.textContent = "Vul een geldig e-mailadres in.";
+          return;
+        }
+        box.textContent = "Checkout aanmaken…";
+        try {
+          const res = await post("/api/payments/create", {
+            email,
+            tier: btn.dataset.tier,
+            office_name: $("office_name").value,
+          });
+          box.textContent = JSON.stringify(res, null, 2);
+          if (res.checkoutUrl) {
+            box.textContent += "\n\n→ Doorsturen naar checkout…";
+            window.location.href = res.checkoutUrl;
+          }
+        } catch (e) {
+          box.textContent = "Fout: " + e.message;
+        }
+      };
+    });
+
+    fetch("/api/examples")
+      .then(r => r.json())
+      .then(data => {
+        const box = $("examples");
+        (data.examples || []).forEach(ex => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.textContent = ex.label;
+          b.onclick = () => applyExample(ex);
+          box.appendChild(b);
+        });
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

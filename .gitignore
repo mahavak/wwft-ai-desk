@@ -1,0 +1,19 @@
+# Secrets / config
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Runtime data (dossiers, auth db, logos)
+output/
+data/auth.db
+data/logos/*.png
+data/logos/*.jpg
+data/logos/*.jpeg
+data/logos/*.webp
+data/logos/*.gif
