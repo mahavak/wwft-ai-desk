@@ -108,6 +108,21 @@
     @media (max-width: 860px) { .features { grid-template-columns: 1fr; } .checks { grid-template-columns: 1fr; } }
     .feature { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
     .feature h3 { font-size: 0.95rem; margin-bottom: 6px; }
+    .faq { max-width: 760px; margin: 0 auto 50px; }
+    .faq h2 { font-size: 1.3rem; margin-bottom: 6px; letter-spacing: -0.02em; }
+    .faq .sub { color: var(--text2); margin-bottom: 22px; }
+    details.faq-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 10px; padding: 14px 18px;
+    }
+    details.faq-item summary {
+      cursor: pointer; font-weight: 600; font-size: 0.98rem;
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; font-size: 1.2rem; color: var(--accent2); }
+    details.faq-item[open] summary::after { content: "–"; }
+    details.faq-item .faq-answer { color: var(--text2); font-size: 0.92rem; margin-top: 10px; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -246,6 +261,107 @@
         we een verwerkersovereenkomst. Geen automatische FIU-melding — jullie
         blijven verantwoordelijk voor de meldplicht.
       </p>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2>Veelgestelde vragen</h2>
+      <p class="sub">Hoe werkt het, wat is het wel en wat is het zeker niet?</p>
+
+      <details class="faq-item" open>
+        <summary>Wat is Wwft AI Desk precies?</summary>
+        <div class="faq-answer">
+          Een <strong>beslishulp voor poortwachters</strong> (accountants,
+          trustkantoren, fintechs, crypto-PSPs). Je voert de gegevens van een
+          nieuwe relatie in, het systeem berekent een risicoscore (low/medium/high),
+          zet rode vlaggen op een rij met uitleg, en exporteert een <strong>auditbaar
+          CDD-dossier</strong> (PDF + JSON). Jij neemt de beslissing — het systeem
+          documenteert je redenering.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is dit AI die zelf beslist?</summary>
+        <div class="faq-answer">
+          Nee. De risicoscore is <strong>deterministisch en regelgebaseerd</strong>:
+          vaste, uitlegbare regels die voor elke input dezelfde output geven. Er is
+          geen automatische FIU-melding en geen "AI roept schuldig". Acceptatie,
+          weigering of melding blijft altijd een <strong>menselijke beslissing</strong>
+          met handtekening in het dossier.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Vervangt dit mijn compliance-officer of advocaat?</summary>
+        <div class="faq-answer">
+          Nee, en dat is ook niet de bedoeling. Wwft AI Desk is een
+          <strong>hulpmiddel</strong> dat intake sneller en aantoonbaarder maakt.
+          Juridische interpretatie van de Wwft, het beoordelen van sanctie/PEP-hits
+          en de uiteindelijke acceptatie/weigering blijven bij de
+          <strong>menselijke poortwachter</strong> (desgewenst met een advocaat).
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Waar is de sanctie- en PEP-check?</summary>
+        <div class="faq-answer">
+          In de MVP werkt de tool op <strong>zelfdeclaratie</strong>: je vult in of er
+          sprake is van een sanctie-hit, PEP-status of adverse media. Het systeem geeft
+          daarop de juiste flags en maatregelen, maar je moet de werkelijke
+          sanctie/PEP-screening via jullie <strong>goedgekeurde externe bron</strong>
+          uitvoeren. Live API-koppelingen staan op de roadmap.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Doet het automatisch een FIU-melding?</summary>
+        <div class="faq-answer">
+          <strong>Nee — bewust niet.</strong> Een FIU-melding is een wettelijke,
+          menselijke beslissing. Het dossier bevat wel een veld "FIU overwogen?"
+          zodat je de afweging vastlegt. De daadwerkelijke melding loopt buiten dit
+          systeem, via jullie eigen procedure.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Wat levert het me op bij een audit?</summary>
+        <div class="faq-answer">
+          Een <strong>uitlegbare audittrail</strong>: elke score heeft een rationale,
+          een lijst van rode vlaggen met punten, een input-fingerprint en een
+          sign-off-blok. Als een auditor vraagt "waarom medium en niet high?", is de
+          redenering vastgelegd in plaats van dat hij in iemands hoofd zit.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Welke sectoren en risico's dekt het?</summary>
+        <div class="faq-answer">
+          Hoogrisico-sectoren (crypto, cash-intensief, gokken, geldzaken, vastgoed,
+          trust, wapenhandel), verhoogd-risicolanden, UBO-structuurdiepte, PEP-status,
+          cash/crypto-profiel, verwacht volume en onboarding-kanaal (non-face-to-face).
+          De flag-set is een MVP-heuristiek en kan op pilotfeedback worden uitgebreid.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Hoe zit het met de prijs en de pilot?</summary>
+        <div class="faq-answer">
+          <strong>Pilot</strong> (30 dagen): €149 eenmalig of gratis tegen
+          gestructureerde feedback — 25 dossiers. <strong>Starter</strong>: €299/mnd,
+          100 dossiers, 2 seats. <strong>Pro</strong>: €599/mnd, 500 dossiers,
+          5 seats. Checkout loopt via Mollie (lokaal een dummy-checkout). Je krijgt
+          een API-key die je één keer ziet.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is dit juridisch advies?</summary>
+        <div class="faq-answer">
+          <strong>Nee.</strong> Overal op deze site en in de dossiers staat dat het een
+          beslishulp is, geen juridisch advies. Scores zijn heuristisch en vervangen
+          geen kantoorbeleid of wettelijke toets. Voor specifieke vragen over jouw
+          situatie raadpleeg je je eigen compliance-beleid of een advocaat.
+        </div>
+      </details>
     </section>
 
     <footer>
